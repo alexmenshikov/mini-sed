@@ -1,5 +1,5 @@
 export type Status = 'draft' | 'review' | 'signed';
-type Role = 'admin' | 'editor' | 'viewer';
+export type Role = 'admin' | 'editor' | 'viewer';
 export interface Doc {
     id: number;
     title: string;
