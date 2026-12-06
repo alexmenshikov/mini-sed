@@ -9,7 +9,7 @@ const store = useDocsStore();
 
   <ul v-if="store.items.length > 0">
     <li v-for="doc in store.items" :key="doc.id">
-      {{ doc.title }} | {{ doc.status }}
+      {{ doc.title }} | {{ doc.status }} <button @click="store.setStatus(doc.id, 'review')">На проверку</button>
     </li>
   </ul>
   <span v-else>Документов пока нет</span>
