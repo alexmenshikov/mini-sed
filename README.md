@@ -1,75 +1,59 @@
-# Nuxt Minimal Starter
+# mini-sed
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Мини-система электронного документооборота: создание документов, статусы, фильтрация. Учебный проект, чтобы на практике отработать Vue 3, Nuxt 3 и строгий TypeScript.
 
-## Setup
+> Статус: в разработке. Ниже честно отмечено, что уже работает, а что запланировано.
 
-Make sure to install dependencies:
+## Стек
+
+- Nuxt 3 (Vue 3, Composition API, `<script setup>`)
+- TypeScript в режиме `strict`, без `any`
+- Pinia (стор в стиле setup)
+
+## Что уже работает
+
+- Форма «новый документ» с проверкой названия (пустое и из одних пробелов не принимается).
+- Компонент `BaseInput` на `defineModel` (двусторонняя привязка через `v-model`).
+- Список документов с `v-for` и `:key`, пустое состояние.
+- Фильтр по статусу (`draft`, `review`, `signed`) на `computed`.
+- Смена статуса документа («На проверку»).
+- Страница документа `/docs/:id` (динамический маршрут Nuxt) с проверкой параметра.
+- Стор документов: добавление, смена статуса, счётчик черновиков.
+
+## Запуск
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+Приложение откроется на `http://localhost:3000`.
 
-Build the application for production:
+Другие команды: `npm run build` (сборка), `npm run preview` (посмотреть сборку), `npm run generate` (статическая генерация).
 
-```bash
-# npm
-npm run build
+## Структура
 
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+```
+app.vue                приложение, <NuxtPage />
+pages/                 маршруты (index.vue, docs/[id].vue)
+components/            BaseInput.vue, DocForm.vue
+stores/docs.ts         стор документов (Pinia)
+types/doc.ts           типы Status, Role, Doc
+server/                серверная часть (в разработке)
 ```
 
-Locally preview production build:
+## Принятые решения
 
-```bash
-# npm
-npm run preview
+- Типы статусов и ролей заданы union-типами (`'draft' | 'review' | 'signed'`), а не строками: опечатку поймает TypeScript.
+- Тип фильтра `Status | 'all'`, чтобы нельзя было присвоить произвольную строку.
+- Стор написан в стиле setup (функция с `ref` и `computed`), как и компоненты.
+- Небольшие коммиты, сообщения вида `feat:`, `fix:`, `refactor:`.
 
-# pnpm
-pnpm preview
+## План
 
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+- [ ] `server/api`: список и создание документов, данные в памяти, типизированные ответы
+- [ ] Загрузка списка и документа через `useFetch`
+- [ ] Проверка данных на сервере
+- [ ] Тесты (Vitest, один сценарий Playwright)
+- [ ] Роли (`admin`, `editor`, `viewer`) и middleware
+- [ ] Скриншоты в README
