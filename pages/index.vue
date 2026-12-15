@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import type {Status} from "~/types/doc";
+import type {Doc, Status} from "~/types/doc";
+
+const { data: serverDocs, pending, error } = await useFetch<Doc[]>('/api/docs');
 
 const store = useDocsStore();
 const filter = ref<Status | 'all'>('all');
@@ -24,6 +26,15 @@ const filteredItems = computed(() => {
   <ul v-if="filteredItems.length > 0">
     <li v-for="doc in filteredItems" :key="doc.id">
       {{ doc.title }} | {{ doc.status }} <button @click="store.setStatus(doc.id, 'review')">На проверку</button>
+    </li>
+  </ul>
+  <span v-else>Документов нет</span>
+
+  <span v-if="pending">Загрузка...</span>
+  <span v-else-if="error">Ошибка: {{error}}</span>
+  <ul v-else-if="serverDocs?.length">
+    <li v-for="doc in serverDocs" :key="doc.id">
+      {{ doc.title }} | {{ doc.status }}
     </li>
   </ul>
   <span v-else>Документов нет</span>
