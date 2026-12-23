@@ -3,7 +3,7 @@ const title = ref('')
 const error = ref('');
 const store = useDocsStore();
 
-function submit() {
+async function submit() {
   if (title.value.trim() === '') {
     error.value = 'Введите название';
     return;
@@ -14,6 +14,12 @@ function submit() {
     title: title.value.trim(),
     status: 'draft'
   });
+
+  await $fetch('/api/docs', {
+    method: 'POST',
+    body: { title: title.value.trim() },
+  })
+  await refreshNuxtData()
 
   title.value = '';
   error.value = '';
