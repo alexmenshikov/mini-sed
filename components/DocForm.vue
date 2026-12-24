@@ -9,12 +9,6 @@ async function submit() {
     return;
   }
 
-  store.add({
-    id: Date.now(),
-    title: title.value.trim(),
-    status: 'draft'
-  });
-
   await $fetch('/api/docs', {
     method: 'POST',
     body: { title: title.value.trim() },

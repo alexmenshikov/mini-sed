@@ -3,10 +3,10 @@ import type {Doc, Status} from "~/types/doc";
 
 const { data: serverDocs, pending, error } = await useFetch<Doc[]>('/api/docs');
 
-const store = useDocsStore();
 const filter = ref<Status | 'all'>('all');
 const filteredItems = computed(() => {
-  return (filter.value === 'all') ? store.items : store.items.filter((doc) => doc.status === filter.value);
+  const list = serverDocs.value ?? [];
+  return filter.value === 'all' ? list : list.filter((doc) => doc.status === filter.value)
 });
 </script>
 
@@ -33,7 +33,7 @@ const filteredItems = computed(() => {
   <span v-if="pending">Загрузка...</span>
   <span v-else-if="error">Ошибка: {{error}}</span>
   <ul v-else-if="serverDocs?.length">
-    <li v-for="doc in serverDocs" :key="doc.id">
+    <li v-for="doc in serverDocs ?? []" :key="doc.id">
       {{ doc.title }} | {{ doc.status }}
     </li>
   </ul>
